@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Portfolio of Bhavana — BCA Student & Aspiring Full Stack Web Developer specializing in HTML, CSS, JavaScript, React.js, Python, C++, and SQL."
+  />
+  <title>Bhavana | Full Stack Web Developer Portfolio</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Ambient Background Orbs -->
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="orb orb-purple"></span>
+    <span class="orb orb-pink"></span>
+    <span class="orb orb-violet"></span>
+  </div>
+
+  <!-- Skip to Main Content -->
+  <a class="skip-link" href="#home">Skip to content</a>
+
+  <!-- Header & Navigation -->
+  <header class="site-header" id="siteHeader">
+    <nav class="navbar container" aria-label="Primary Navigation">
+      <a href="#home" class="brand" aria-label="Bhavana Home">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span class="brand-text">Bhavana<span class="brand-dot">.</span></span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#internship" class="nav-link">Internship</a></li>
+        <li><a href="#achievements" class="nav-link">Achievements</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="Toggle color theme"
+          title="Switch theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a
+          href="assets/Bhavana_Resume.pdf"
+          download="Bhavana_Resume.pdf"
+          class="btn btn-sm btn-outline nav-resume-btn"
+          data-resume-download
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Resume</span>
+        </a>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-backdrop" id="mobileBackdrop" aria-hidden="true"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation" aria-hidden="true">
+    <div class="mobile-drawer-header">
+      <a href="#home" class="brand">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span class="brand-text">Bhavana<span class="brand-dot">.</span></span>
+      </a>
+      <button type="button" class="drawer-close" id="drawerClose" aria-label="Close navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <ul class="mobile-nav-list">
+      <li><a href="#home" class="mobile-nav-link">Home</a></li>
+      <li><a href="#about" class="mobile-nav-link">About Me</a></li>
+      <li><a href="#skills" class="mobile-nav-link">Skills</a></li>
+      <li><a href="#projects" class="mobile-nav-link">Projects</a></li>
+      <li><a href="#internship" class="mobile-nav-link">Internship</a></li>
+      <li><a href="#achievements" class="mobile-nav-link">Achievements</a></li>
+      <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+    </ul>
+    <div class="mobile-drawer-footer">
+      <a
+        href="assets/Bhavana_Resume.pdf"
+        download="Bhavana_Resume.pdf"
+        class="btn btn-primary btn-full"
+        data-resume-download
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        <span>Download Resume</span>
+      </a>
+    </div>
+  </aside>
+
+  <main>
+    <!-- 1. Home / Hero Section -->
+    <section id="home" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="hero-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>BCA Student &bull; Open to Opportunities</span>
+          </div>
+
+          <h1 class="hero-title">
+            Hi, I'm <span class="gradient-text">Bhavana</span>
+            <span class="hero-headline">Aspiring Full Stack Web Developer</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            I design and build clean, responsive, and user-centric web applications—blending modern
+            front-end interfaces in <span class="highlight-inline">React.js</span> and
+            <span class="highlight-inline">JavaScript</span> with solid back-end logic in
+            <span class="highlight-inline">Python</span> and <span class="highlight-inline">SQL</span>.
+          </p>
+
+          <div class="hero-role-rotator" aria-live="polite">
+            <span class="rotator-prefix">Currently exploring:</span>
+            <span class="rotator-word" id="roleRotator">Full Stack Web Architecture</span>
+          </div>
+
+          <div class="hero-cta">
+            <a
+              href="assets/Bhavana_Resume.pdf"
+              download="Bhavana_Resume.pdf"
+              class="btn btn-primary"
+              data-resume-download
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download Resume</span>
+            </a>
+            <a href="#projects" class="btn btn-secondary">
+              <span>Explore Projects</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-ghost">Let's Connect</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <span class="metric-value">3+</span>
+              <span class="metric-label">Featured Projects</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <span class="metric-value">InsureTech</span>
+              <span class="metric-label">Service Pvt. Ltd. Intern</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <span class="metric-value">GenAI</span>
+              <span class="metric-label">Paper Presenter</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" data-delay="150">
+          <div class="profile-card glass-card">
+            <div class="profile-card-top">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="code-filename">bhavana.profile.js</span>
+            </div>
+
+            <div class="avatar-showcase">
+              <div class="avatar-ring">
+                <div class="avatar-inner" aria-hidden="true">
+                  <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="avatarGrad" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#8b5cf6" />
+                        <stop offset="100%" stop-color="#ec4899" />
+                      </linearGradient>
+                    </defs>
+                    <circle cx="60" cy="60" r="56" fill="url(#avatarGrad)" fill-opacity="0.16" stroke="url(#avatarGrad)" stroke-width="2"/>
+                    <circle cx="60" cy="46" r="18" fill="url(#avatarGrad)" fill-opacity="0.85"/>
+                    <path d="M28 96C28 79.4315 41.4315 66 58 66H62C78.5685 66 92 79.4315 92 96" fill="url(#avatarGrad)" fill-opacity="0.7"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="avatar-meta">
+                <h2>Bhavana</h2>
+                <p>BCA &bull; Full Stack Developer</p>
+              </div>
+            </div>
+
+            <pre class="code-snippet"><code><span class="tok-kw">const</span> <span class="tok-var">developer</span> = {
+  <span class="tok-prop">name</span>: <span class="tok-str">"Bhavana"</span>,
+  <span class="tok-prop">degree</span>: <span class="tok-str">"BCA Student"</span>,
+  <span class="tok-prop">focus</span>: <span class="tok-str">"Full Stack Web Dev"</span>,
+  <span class="tok-prop">stack</span>: [<span class="tok-str">"React.js"</span>, <span class="tok-str">"Python"</span>, <span class="tok-str">"SQL"</span>],
+  <span class="tok-prop">passion</span>: <span class="tok-str">"Building Impactful UIs"</span>
+};</code></pre>
+
+            <div class="floating-chips" aria-hidden="true">
+              <span class="float-chip chip-1">React.js</span>
+              <span class="float-chip chip-2">Python</span>
+              <span class="float-chip chip-3">SQL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. About Me Section -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">About Me</span>
+          <h2 class="section-title">Bridging Clean Design with <span class="gradient-text">Full Stack Logic</span></h2>
+          <p class="section-subtitle">
+            Passionate BCA undergraduate transforming ideas into responsive, accessible, and scalable web experiences.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-story glass-card reveal">
+            <h3>Hello! I'm Bhavana</h3>
+            <p>
+              I am currently pursuing my <strong>Bachelor of Computer Applications (BCA)</strong>, driven by a strong
+              enthusiasm for modern web development and software engineering. My journey began with crafting clean HTML
+              and CSS layouts and evolved into building dynamic, data-driven applications with JavaScript, React.js,
+              Python, and SQL.
+            </p>
+            <p>
+              Through my academic coursework, hands-on projects like <strong>Shopora</strong> and the
+              <strong>AI Career Path Personalizer</strong>, and real-world industry exposure during my internship at
+              <strong>InsureTech Service Pvt. Ltd.</strong>, I enjoy solving meaningful problems with well-structured code and thoughtful UI.
+            </p>
+
+            <div class="about-highlights">
+              <div class="highlight-box">
+                <span class="highlight-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                    <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                  </svg>
+                </span>
+                <div>
+                  <h4>BCA Undergraduate</h4>
+                  <p>Strong foundation in computer science, databases, and programming logic.</p>
+                </div>
+              </div>
+
+              <div class="highlight-box">
+                <span class="highlight-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                  </svg>
+                </span>
+                <div>
+                  <h4>Full Stack Mindset</h4>
+                  <p>Comfortable working across responsive frontends, APIs, and relational SQL data models.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-pillars reveal" data-delay="120">
+            <article class="pillar-card glass-card">
+              <div class="pillar-num">01</div>
+              <h4>Responsive UI Craft</h4>
+              <p>Designing pixel-sharp interfaces that adapt fluidly from desktop monitors to mobile viewports.</p>
+            </article>
+            <article class="pillar-card glass-card">
+              <div class="pillar-num">02</div>
+              <h4>Clean Architecture</h4>
+              <p>Writing modular, maintainable code in JavaScript, React.js, Python, and C++ with clarity.</p>
+            </article>
+            <article class="pillar-card glass-card">
+              <div class="pillar-num">03</div>
+              <h4>Continuous Growth</h4>
+              <p>Exploring Generative AI, attending technical workshops, and turning research into practical tools.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Skills Section -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Technical Arsenal</span>
+          <h2 class="section-title">Skills &amp; <span class="gradient-text">Technologies</span></h2>
+          <p class="section-subtitle">
+            Core languages, frameworks, and database technologies I use to take web applications from concept to deployment.
+          </p>
+        </div>
+
+        <div class="skill-filters reveal" role="tablist" aria-label="Filter skills by category">
+          <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Skills</button>
+          <button type="button" class="filter-btn" data-filter="frontend" role="tab" aria-selected="false">Frontend</button>
+          <button type="button" class="filter-btn" data-filter="programming" role="tab" aria-selected="false">Languages &amp; Backend</button>
+          <button type="button" class="filter-btn" data-filter="database" role="tab" aria-selected="false">Database</button>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid">
+          <!-- HTML -->
+          <article class="skill-card glass-card reveal" data-category="frontend">
+            <div class="skill-top">
+              <div class="skill-icon" aria-hidden="true">&lt;/&gt;</div>
+              <span class="skill-tag">Frontend</span>
+            </div>
+            <h3>HTML5</h3>
+            <p>Semantic markup, accessible document structure, forms, and SEO-friendly web layouts.</p>
+            <div class="skill-bar" aria-label="HTML proficiency 95%">
+              <div class="skill-fill" style="--skill-level: 95%"></div>
+            </div>
+          </article>
+
+          <!-- CSS -->
+          <article class="skill-card glass-card reveal" data-category="frontend">
+            <div class="skill-top">
+              <div class="skill-icon" aria-hidden="true">#</div>
+              <span class="skill-tag">Frontend</span>
+            </div>
+            <h3>CSS3</h3>
+            <p>Flexbox, CSS Grid, custom properties, fluid responsive design, and smooth animations.</p>
+            <div class="skill-bar" aria-label="CSS proficiency 92%">
+              <div class="skill-fill" style="--skill-level: 92%"></div>
+            </div>
+          </article>
+
+          <!-- JavaScript -->
+          <article class="skill-card glass-card reveal" data-category="frontend">
+            <div class="skill-top">
+              <div class="skill-icon" aria-hidden="true">JS</div>
+              <span class="skill-tag">Frontend</span>
+            </div>
+            <h3>JavaScript</h3>
+            <p>Modern ES6+, DOM manipulation, async workflows, API integration, and interactive UI logic.</p>
+            <div class="skill-bar" aria-label="JavaScript proficiency 88%">
+              <div class="skill-fill" style="--skill-level: 88%"></div>
+            </div>
+          </article>
+
+          <!-- React.js -->
+          <article class="skill-card glass-card reveal" data-category="frontend">
+            <div class="skill-top">
+              <div class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="12" r="2.2" fill="currentColor"></circle>
+                  <ellipse cx="12" cy="12" rx="10" ry="4.2"></ellipse>
+                  <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)"></ellipse>
+                  <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)"></ellipse>
+                </svg>
+              </div>
+              <span class="skill-tag">Framework</span>
+            </div>
+            <h3>React.js</h3>
+            <p>Component-driven architectures, state management, hooks, and dynamic single-page applications.</p>
+            <div class="skill-bar" aria-label="React.js proficiency 84%">
+              <div class="skill-fill" style="--skill-level: 84%"></div>
+            </div>
+          </article>
+
+          <!-- Python -->
+          <article class="skill-card glass-card reveal" data-category="programming">
+            <div class="skill-top">
+              <div class="skill-icon" aria-hidden="true">Py</div>
+              <span class="skill-tag">Backend &amp; AI</span>
+            </div>
+            <h3>Python</h3>
+            <p>Clean scripting, backend logic, automation workflows, and AI-powered application features.</p>
+            <div class="skill-bar" aria-label="Python proficiency 86%">
+              <div class="skill-fill" style="--skill-level: 86%"></div>
+            </div>
+          </article>
+
+          <!-- C++ -->
+          <article class="skill-card glass-card reveal" data-category="programming">
+            <div class="skill-top">
+              <div class="skill-icon" aria-hidden="true">C++</div>
+              <span class="skill-tag">Core CS</span>
+            </div>
+            <h3>C++</h3>
+            <p>Object-oriented programming, data structures, algorithmic thinking, and memory fundamentals.</p>
+            <div class="skill-bar" aria-label="C++ proficiency 82%">
+              <div class="skill-fill" style="--skill-level: 82%"></div>
+            </div>
+          </article>
+
+          <!-- SQL -->
+          <article class="skill-card glass-card reveal" data-category="database">
+            <div class="skill-top">
+              <div class="skill-icon" aria-hidden="true">SQL</div>
+              <span class="skill-tag">Database</span>
+            </div>
+            <h3>SQL</h3>
+            <p>Relational schema design, complex joins, queries, data integrity, and reporting dashboards.</p>
+            <div class="skill-bar" aria-label="SQL proficiency 85%">
+              <div class="skill-fill" style="--skill-level: 85%"></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Projects Section -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Featured Work</span>
+          <h2 class="section-title">Selected <span class="gradient-text">Projects</span></h2>
+          <p class="section-subtitle">
+            Real-world web applications combining intuitive interfaces, clean engineering, and practical problem solving.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: Shopora E-commerce Website -->
+          <article class="project-card glass-card reveal" data-project="shopora">
+            <div class="project-preview preview-shopora" aria-hidden="true">
+              <div class="preview-bar">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="preview-mockup">
+                <div class="mock-hero-pill">SHOPORA STORE</div>
+                <div class="mock-cards-row">
+                  <div class="mock-box"></div>
+                  <div class="mock-box"></div>
+                  <div class="mock-box"></div>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-category">E-Commerce Web App</span>
+              </div>
+              <h3>Shopora E-commerce Website</h3>
+              <p>
+                A modern, responsive online shopping platform featuring category browsing, dynamic cart management,
+                product search filtering, and a streamlined checkout experience.
+              </p>
+              <div class="project-tags">
+                <span>React.js</span>
+                <span>JavaScript</span>
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>SQL</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn btn-sm btn-primary project-detail-btn" data-project-id="shopora">
+                  Case Study &amp; Features
+                </button>
+                <a href="https://github.com/bhavana-dev" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ghost">
+                  GitHub &nearr;
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: Trainer Attendance Dashboard -->
+          <article class="project-card glass-card reveal" data-delay="100" data-project="attendance">
+            <div class="project-preview preview-attendance" aria-hidden="true">
+              <div class="preview-bar">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="preview-mockup">
+                <div class="mock-hero-pill">ATTENDANCE ANALYTICS</div>
+                <div class="mock-chart">
+                  <span style="height: 55%"></span>
+                  <span style="height: 82%"></span>
+                  <span style="height: 68%"></span>
+                  <span style="height: 94%"></span>
+                  <span style="height: 76%"></span>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-category">Management Dashboard</span>
+              </div>
+              <h3>Trainer Attendance Dashboard</h3>
+              <p>
+                An intuitive tracking dashboard built to manage trainer schedules, daily attendance logs, batch
+                summaries, and structured SQL-backed reporting insights.
+              </p>
+              <div class="project-tags">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+                <span>Python</span>
+                <span>SQL</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn btn-sm btn-primary project-detail-btn" data-project-id="attendance">
+                  Case Study &amp; Features
+                </button>
+                <a href="https://github.com/bhavana-dev" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ghost">
+                  GitHub &nearr;
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: AI Career Path Personalizer -->
+          <article class="project-card glass-card reveal" data-delay="200" data-project="career">
+            <div class="project-preview preview-career" aria-hidden="true">
+              <div class="preview-bar">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="preview-mockup">
+                <div class="mock-hero-pill">AI ROADMAP ENGINE</div>
+                <div class="mock-nodes">
+                  <span class="node"></span>
+                  <span class="node-line"></span>
+                  <span class="node active"></span>
+                  <span class="node-line"></span>
+                  <span class="node"></span>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-category">AI-Powered Web App</span>
+              </div>
+              <h3>AI Career Path Personalizer</h3>
+              <p>
+                An intelligent recommendation platform that analyzes student interests and skill profiles to generate
+                tailored career roadmaps, learning milestones, and role insights.
+              </p>
+              <div class="project-tags">
+                <span>React.js</span>
+                <span>Python</span>
+                <span>JavaScript</span>
+                <span>SQL</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn btn-sm btn-primary project-detail-btn" data-project-id="career">
+                  Case Study &amp; Features
+                </button>
+                <a href="https://github.com/bhavana-dev" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ghost">
+                  GitHub &nearr;
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Internship Section -->
+    <section id="internship" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Industry Experience</span>
+          <h2 class="section-title">Internship <span class="gradient-text">Journey</span></h2>
+          <p class="section-subtitle">
+            Translating academic knowledge into practical engineering delivery in a collaborative team environment.
+          </p>
+        </div>
+
+        <div class="internship-card glass-card reveal">
+          <div class="internship-badge-col">
+            <div class="company-emblem" aria-hidden="true">IT</div>
+            <span class="timeline-pill">Internship</span>
+          </div>
+
+          <div class="internship-details">
+            <div class="internship-header">
+              <div>
+                <h3>Web Development Intern</h3>
+                <p class="company-name">InsureTech Service Pvt. Ltd.</p>
+              </div>
+              <span class="location-tag">Software &amp; Web Solutions</span>
+            </div>
+
+            <p class="internship-summary">
+              Contributed to front-end and full-stack web workflows at <strong>InsureTech Service Pvt. Ltd.</strong>, gaining hands-on
+              experience in building responsive UI components, optimizing user flows, and integrating database-backed
+              features.
+            </p>
+
+            <ul class="internship-points">
+              <li>Developed responsive, cross-browser web interfaces using clean HTML5, CSS3, and JavaScript.</li>
+              <li>Collaborated with mentors on structured UI components, interactive dashboards, and data handling.</li>
+              <li>Practiced debugging, clean code organization, and version-controlled team workflows.</li>
+              <li>Strengthened full-stack problem solving across front-end presentation and SQL/Python logic.</li>
+            </ul>
+
+            <div class="internship-tags">
+              <span>HTML &amp; CSS</span>
+              <span>JavaScript</span>
+              <span>React.js</span>
+              <span>Python</span>
+              <span>SQL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Achievements Section -->
+    <section id="achievements" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Recognition &amp; Learning</span>
+          <h2 class="section-title">Key <span class="gradient-text">Achievements</span></h2>
+          <p class="section-subtitle">
+            Milestones in research communication, emerging AI technologies, and hands-on technical growth.
+          </p>
+        </div>
+
+        <div class="achievements-grid">
+          <article class="achievement-card glass-card reveal">
+            <div class="achievement-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"></path>
+              </svg>
+            </div>
+            <div class="achievement-content">
+              <span class="achievement-label">Research &amp; Presentation</span>
+              <h3>Generative AI Paper Presentation</h3>
+              <p>
+                Presented a technical paper on <strong>Generative AI</strong>, exploring modern foundation models,
+                real-world productivity applications, and responsible AI integration in web software.
+              </p>
+            </div>
+          </article>
+
+          <article class="achievement-card glass-card reveal" data-delay="120">
+            <div class="achievement-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </div>
+            <div class="achievement-content">
+              <span class="achievement-label">Hands-On Upskilling</span>
+              <h3>Technical Workshops</h3>
+              <p>
+                Actively participated in specialized technical workshops focused on modern full-stack web development,
+                React.js UI engineering, database design, and AI-assisted software workflows.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Contact Section -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Get In Touch</span>
+          <h2 class="section-title">Let's Build Something <span class="gradient-text">Amazing</span></h2>
+          <p class="section-subtitle">
+            Open to internships, full-stack developer roles, and exciting web collaborations. Reach out anytime!
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info glass-card reveal">
+            <h3>Connect Directly</h3>
+            <p class="contact-lead">
+              Whether you have a project idea, internship opportunity, or just want to say hello, my inbox is always open.
+            </p>
+
+            <div class="contact-cards">
+              <div class="contact-method">
+                <div class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                </div>
+                <div class="contact-text">
+                  <span class="contact-label">Email</span>
+                  <a href="mailto:bhavana.dev@gmail.com">bhavana.dev@gmail.com</a>
+                </div>
+                <button
+                  type="button"
+                  class="copy-btn"
+                  data-copy="bhavana.dev@gmail.com"
+                  aria-label="Copy email address"
+                  title="Copy email"
+                >
+                  Copy
+                </button>
+              </div>
+
+              <a
+                href="https://github.com/bhavana-dev"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-method contact-method-link"
+              >
+                <div class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                  </svg>
+                </div>
+                <div class="contact-text">
+                  <span class="contact-label">GitHub</span>
+                  <span>github.com/bhavana-dev</span>
+                </div>
+                <span class="external-arrow" aria-hidden="true">&nearr;</span>
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/bhavana-dev"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-method contact-method-link"
+              >
+                <div class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                    <rect x="2" y="9" width="4" height="12"></rect>
+                    <circle cx="4" cy="4" r="2"></circle>
+                  </svg>
+                </div>
+                <div class="contact-text">
+                  <span class="contact-label">LinkedIn</span>
+                  <span>linkedin.com/in/bhavana-dev</span>
+                </div>
+                <span class="external-arrow" aria-hidden="true">&nearr;</span>
+              </a>
+            </div>
+          </div>
+
+          <form class="contact-form glass-card reveal" id="contactForm" novalidate data-delay="120">
+            <h3>Send a Message</h3>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" placeholder="e.g., Aarav Sharma" required />
+                <span class="field-error" id="nameError" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required />
+                <span class="field-error" id="emailError" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" placeholder="Internship / Collaboration / Inquiry" required />
+              <span class="field-error" id="subjectError" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="4" placeholder="Tell me about your project or opportunity..." required></textarea>
+              <span class="field-error" id="messageError" role="alert"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
+              <span>Send Message</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Attractive Footer -->
+  <footer class="site-footer">
+    <div class="footer-accent" aria-hidden="true"></div>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand">
+          <span class="brand-mark" aria-hidden="true">B</span>
+          <span class="brand-text">Bhavana<span class="brand-dot">.</span></span>
+        </a>
+        <p>
+          BCA Student &amp; Aspiring Full Stack Web Developer crafting responsive interfaces and smart web applications.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Me</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4>Experience &amp; More</h4>
+        <ul>
+          <li><a href="#internship">Internship</a></li>
+          <li><a href="#achievements">Achievements</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li>
+            <a href="assets/Bhavana_Resume.pdf" download="Bhavana_Resume.pdf" data-resume-download>
+              Download Resume
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-social">
+        <h4>Connect</h4>
+        <div class="social-pills">
+          <a href="mailto:bhavana.dev@gmail.com" aria-label="Email Bhavana" title="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+          </a>
+          <a href="https://github.com/bhavana-dev" target="_blank" rel="noopener noreferrer" aria-label="Bhavana on GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+            </svg>
+          </a>
+          <a href="https://www.linkedin.com/in/bhavana-dev" target="_blank" rel="noopener noreferrer" aria-label="Bhavana on LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+              <rect x="2" y="9" width="4" height="12"></rect>
+              <circle cx="4" cy="4" r="2"></circle>
+            </svg>
+          </a>
+        </div>
+        <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">
+          <span>Back to Top</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="currentYear">2026</span> Bhavana. Crafted with passion using HTML, CSS &amp; JavaScript.</p>
+    </div>
+  </footer>
+
+  <!-- Project Details Modal -->
+  <div class="modal-overlay" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog glass-card">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close project details">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <span class="modal-eyebrow" id="modalCategory"></span>
+      <h3 class="modal-title" id="modalTitle"></h3>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-highlights">
+        <h4>Key Highlights &amp; Architecture</h4>
+        <ul id="modalFeatures"></ul>
+      </div>
+      <div class="modal-tags" id="modalTags"></div>
+      <div class="modal-footer">
+        <a href="#contact" class="btn btn-primary" id="modalContactBtn">Discuss This Project</a>
+        <button type="button" class="btn btn-secondary" id="modalDismissBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
